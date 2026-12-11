@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Studio — ใส่เครื่องหมาย</title>
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./src/ui/styles.css">
+<style>
+.editor-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 8px 12px; margin-top: 20px; }
+.editor-bar .grp { display: flex; gap: 6px; }
+.tool { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 8px; padding: 7px 12px; font: 500 13px var(--sans); cursor: pointer; }
+.tool.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.swatch { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+.swatch.on { border-color: var(--ink); box-shadow: 0 0 0 2px var(--surface); }
+.zoom { font: 500 12px var(--mono); min-width: 44px; text-align: center; }
+.pages-wrap { margin-top: 16px; max-height: 72vh; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); padding: 16px; }
+.page { position: relative; margin: 0 auto 16px; box-shadow: 0 2px 12px rgba(0,0,0,.18); background: #fff; }
+.page canvas { display: block; }
+.page svg { position: absolute; inset: 0; pointer-events: none; }
+.page svg.tool-active { pointer-events: auto; cursor: crosshair; }
+.page-nav { display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 12px; }
+.empty-note { text-align: center; color: var(--muted); padding: 40px 0; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="./index.html"><span class="logo-mark">P</span>PDF Studio</a>
+  <span class="crumbs">เครื่องมือ / <b>ใส่เครื่องหมาย</b></span>
+  <button class="theme-toggle auto" type="button">☾ Dark</button>
+</header>
+
+<main>
+  <h1>ไฮไลต์ และวาดบน PDF</h1>
+  <p class="desc">ไฮไลต์ด้วย rectangle หรือวาดด้วยปากกา — annotations ถูกฝังกลับเข้า PDF ตอนดาวน์โหลด</p>
+
+  <div class="drop" id="drop">
+    <div class="big">ลากไฟล์ PDF มาวางที่นี่</div>
+    <div class="hint">หรือคลิกเพื่อเลือกไฟล์</div>
+    <input type="file" id="fileInput" accept="application/pdf" hidden>
+  </div>
+
+  <div class="editor-bar" id="editorBar" hidden>
+    <div class="grp">
+      <button class="tool on" data-tool="highlight" title="ไฮไลต์ (ลากสี่เหลี่ยม)">▧ ไฮไลต์</button>
+      <button class="tool" data-tool="pen" title="ปากกา (ลากเส้น)">✎ ปากกา</button>
+      <button class="tool" data-tool="none" title="เลื่อนดู">👁 ดู</button>
+    </div>
+    <div class="grp" id="colorGrp"></div>
+    <div class="grp">
+      <button class="tool" id="undoBtn" title="เลิกทำ">↩</button>
+      <button class="tool" id="clearBtn" title="ล้างหน้าปัจจุบัน">🗑</button>
+    </div>
+    <div class="grp">
+      <button class="tool" id="zoomOut">−</button>
+      <span class="zoom" id="zoomLabel">100%</span>
+      <button class="tool" id="zoomIn">＋</button>
+    </div>
+    <div class="grp" style="margin-left:auto;">
+      <button class="btn pri" id="exportBtn">ดาวน์โหลด PDF (พร้อมเครื่องหมาย)</button>
+    </div>
+  </div>
+
+  <div class="pages-wrap" id="pagesWrap" hidden>
+    <div class="empty-note" id="emptyNote">กำลังโหลด…</div>
+  </div>
+
+  <div class="page-nav" id="pageNav" hidden>
+    <button class="tool" id="prevPage">◀ ก่อนหน้า</button>
+    <span style="font:500 12px var(--mono);" id="pageLabel">1 / 1</span>
+    <button class="tool" id="nextPage">ถัดไป ▶</button>
+  </div>
+
+  <div class="note">● annotations เก็บในหน่วย PDF จริง — ไม่เพี้ยนเมื่อย่อ/ขยาย · ไม่มีการอัปโหลด</div>
+</main>
+
+<script type="module" src="./src/ui/editor.js"></script>
+</body>
+</html>

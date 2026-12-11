@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Studio — เครื่องมือ PDF บนเบราว์เซอร์</title>
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./src/ui/styles.css">
+<style>
+.hero { text-align: center; padding: 56px 0 40px; }
+.hero h1 { font-size: 44px; }
+.hero .desc { max-width: 560px; margin: 10px auto 24px; font-size: 15px; }
+.cta { display: flex; gap: 12px; justify-content: center; }
+.dropzone { max-width: 560px; margin: 0 auto 64px; }
+.tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 900px) { .tools { grid-template-columns: repeat(2, 1fr); } }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; cursor: pointer; transition: border-color .15s, transform .15s; }
+.tile:hover { border-color: var(--accent); transform: translateY(-2px); }
+.tile .icon { width: 34px; height: 34px; border-radius: 8px; background: var(--soft); color: var(--accent); display: grid; place-items: center; font: 600 14px var(--mono); margin-bottom: 12px; }
+.tile .t { font: 600 15px var(--disp); margin-bottom: 4px; }
+.tile .d { color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.tile.soon { opacity: .55; cursor: not-allowed; }
+.tile.soon:hover { transform: none; border-color: var(--line); }
+footer { border-top: 1px solid var(--line); color: var(--muted); font: 400 12px var(--mono); text-align: center; padding: 22px; }
+</style>
+</head>
+<body>
+<header class="tall">
+  <a class="logo" href="./index.html"><span class="logo-mark">P</span>PDF Studio</a>
+  <nav><a class="on" href="./index.html">เครื่องมือ</a><a href="#">เอกสาร</a><a href="#">GitHub</a></nav>
+  <button class="theme-toggle auto" type="button">☾ Dark</button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>เครื่องมือ PDF ที่ทำงานในเบราว์เซอร์เท่านั้น</h1>
+    <p class="desc">รวม แยก หมุน ใส่ลายน้ำ เข้ารหัส — ไม่มีอัปโหลดไฟล์ ไม่มีบัญชี ทุกอย่างประมวลผลบนเครื่องคุณ</p>
+    <div class="cta">
+      <a class="btn pri" href="./merge.html">เริ่มรวมไฟล์</a>
+      <a class="btn sec" href="#tools">ดูเครื่องมือทั้งหมด ↓</a>
+    </div>
+  </section>
+
+  <div class="dropzone" id="homeDrop">
+    <div class="drop">
+      <div class="big">ลากไฟล์ PDF มาวางที่นี่</div>
+      <div class="hint">หรือคลิกเพื่อเปิดเครื่องมือรวมไฟล์</div>
+      <input type="file" accept="application/pdf" multiple hidden>
+    </div>
+  </div>
+
+  <section id="tools">
+    <h2 style="font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:16px;">เครื่องมือ</h2>
+    <div class="tools">
+      <div class="tile" data-href="./merge.html">
+        <div class="icon">⇄</div><div class="t">รวมไฟล์</div>
+        <div class="d">รวมหลาย PDF เป็นไฟล์เดียว เรียงลำดับได้</div>
+      </div>
+      <div class="tile" data-href="./split.html">
+        <div class="icon">✂</div><div class="t">แยกไฟล์</div>
+        <div class="d">แยกช่วงหน้า ตัดทุก N หน้า หรือเรียงใหม่</div>
+      </div>
+      <div class="tile soon" data-soon>
+        <div class="icon">🗜</div><div class="t">บีบอัด</div>
+        <div class="d">ลดขนาดไฟล์ (กำลังพัฒนา)</div>
+      </div>
+      <div class="tile" data-href="./convert.html">
+        <div class="icon">🖼</div><div class="t">แปลงไฟล์</div>
+        <div class="d">PDF → รูป หรือ รูป → PDF</div>
+      </div>
+      <div class="tile" data-href="./editor.html">
+        <div class="icon">✎</div><div class="t">ใส่เครื่องหมาย</div>
+        <div class="d">ไฮไลต์ วาด และเพิ่มข้อความบนหน้า PDF</div>
+      </div>
+      <div class="tile soon" data-soon>
+        <div class="icon">🖊</div><div class="t">เซ็นชื่อ</div>
+        <div class="d">วาดลายเซ็นลงบนเอกสาร (กำลังพัฒนา)</div>
+      </div>
+      <div class="tile" data-href="./batch.html?op=watermark">
+        <div class="icon">◈</div><div class="t">ลายน้ำ</div>
+        <div class="d">ใส่ลายน้ำข้อความทีละหลายไฟล์</div>
+      </div>
+      <div class="tile" data-href="./batch.html?op=encrypt">
+        <div class="icon">🔒</div><div class="t">เข้ารหัส</div>
+        <div class="d">ล็อกไฟล์ด้วยรหัสผ่าน AES-256</div>
+      </div>
+      <div class="tile" data-href="./batch.html">
+        <div class="icon">⚙</div><div class="t">ทำเป็นชุด</div>
+        <div class="d">รันงานซ้ำกับหลายไฟล์พร้อมกัน</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>ไฟล์ never leave your machine · ไม่มี backend · ไม่มี analytics</footer>
+
+<script type="module" src="./src/ui/home.js"></script>
+</body>
+</html>

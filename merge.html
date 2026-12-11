@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Studio — รวมไฟล์</title>
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./src/ui/styles.css">
+<style>
+.wrap { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; margin-top: 28px; align-items: start; }
+@media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="./index.html"><span class="logo-mark">P</span>PDF Studio</a>
+  <span class="crumbs">เครื่องมือ / <b>รวมไฟล์</b></span>
+  <button class="theme-toggle auto" type="button">☾ Dark</button>
+</header>
+
+<main>
+  <h1>รวมไฟล์ PDF</h1>
+  <p class="desc">Combine หลายไฟล์เป็นไฟล์เดียว — รันด้วย pdf-lib ในเบราว์เซอร์ ผลลัพธ์ดาวน์โหลดลงเครื่องคุณทันที</p>
+
+  <div class="wrap">
+    <div class="panel">
+      <h3 id="fileHead">ไฟล์ · ยังไม่มีไฟล์</h3>
+      <div class="drop" id="drop">
+        <div class="big">ลากไฟล์เพิ่มที่นี่</div>
+        <div class="hint">หรือคลิกเพื่อเลือกไฟล์ (PDF)</div>
+        <input type="file" id="fileInput" accept="application/pdf" multiple hidden>
+      </div>
+      <div id="rows"></div>
+    </div>
+
+    <div class="panel">
+      <h3>ตัวเลือก</h3>
+      <div class="opt">
+        <label for="order">ลำดับหน้า</label>
+        <select id="order">
+          <option value="list">ตามรายการ (บน → ล่าง)</option>
+          <option value="reverse">กลับลำดับ</option>
+        </select>
+      </div>
+      <div class="chk"><input type="checkbox" id="blank"><label for="blank">แทรกหน้าว่างระหว่างไฟล์</label></div>
+      <div class="opt">
+        <label for="outName">ชื่อไฟล์ผลลัพธ์</label>
+        <input type="text" id="outName" value="merged.pdf">
+      </div>
+      <button class="btn pri" id="run" disabled>รวมไฟล์</button>
+      <div class="result" id="result" hidden></div>
+      <div class="note">● ประมวลผลในเครื่อง — ไม่มีการอัปโหลด</div>
+    </div>
+  </div>
+</main>
+
+<script type="module" src="./src/ui/merge.js"></script>
+</body>
+</html>

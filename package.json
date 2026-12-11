@@ -1,0 +1,29 @@
+{
+  "name": "pdf-studio",
+  "version": "0.1.0",
+  "description": "Privacy-first PDF tools — 100% client-side, no backend",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/copy-samples.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "samples": "node scripts/make-samples.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@pdfsmaller/pdf-decrypt": "^1.0.1",
+    "@pdfsmaller/pdf-encrypt": "^1.2.0",
+    "jszip": "^3.10.2",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "vite": "^8.4.2"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

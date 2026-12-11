@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Studio — แยกไฟล์</title>
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>.wrap{max-width:760px;margin-top:28px}.modes{flex-wrap:wrap;gap:10px;margin-bottom:16px;display:flex}.modes label{border:1px solid var(--line);cursor:pointer;background:var(--surface);border-radius:99px;align-items:center;gap:8px;padding:8px 16px;font-size:13px;display:flex}.modes input{accent-color:var(--accent)}.modes label.on{border-color:var(--accent);background:var(--soft);color:var(--accent);font-weight:600}#result .part{border:1px solid var(--line);background:var(--paper);border-radius:8px;align-items:center;gap:10px;margin-bottom:6px;padding:9px 12px;font-size:13px;display:flex}#result .part span{font:400 11px var(--mono);color:var(--muted);margin-left:auto}#result .part button{border:1px solid var(--line);background:var(--surface);color:var(--accent);font:500 12px var(--sans);cursor:pointer;border-radius:6px;padding:4px 10px}</style>
+  <script type="module" crossorigin src="./assets/split-VRoh2M_a.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/common-GuUi9wo_.js">
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-9C0vUP4u.js">
+  <link rel="modulepreload" crossorigin href="./assets/files-BhCSX_9C.js">
+  <link rel="modulepreload" crossorigin href="./assets/theme-CrPw1X3P.js">
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-DUTjbZNf.js">
+  <link rel="stylesheet" crossorigin href="./assets/common-B4qSYHvG.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="./index.html"><span class="logo-mark">P</span>PDF Studio</a>
+  <span class="crumbs">เครื่องมือ / <b>แยกไฟล์</b></span>
+  <button class="theme-toggle auto" type="button">☾ Dark</button>
+</header>
+
+<main>
+  <h1>แยกไฟล์ PDF</h1>
+  <p class="desc">แยกช่วงหน้า, ตัดทุก N หน้า หรือเรียงลำดับหน้าใหม่ — ทั้งหมดในเบราว์เซอร์</p>
+
+  <div class="wrap">
+    <div class="panel">
+      <h3>ไฟล์</h3>
+      <div class="drop" id="drop">
+        <div class="big">ลากไฟล์ PDF มาวางที่นี่</div>
+        <div class="hint">หรือคลิกเพื่อเลือกไฟล์ (ไฟล์เดียว)</div>
+        <input type="file" id="fileInput" accept="application/pdf" hidden>
+      </div>
+      <div id="fileInfo" class="note"></div>
+
+      <h3 style="margin-top:20px;">โหมด</h3>
+      <div class="modes" id="modes">
+        <label class="on"><input type="radio" name="mode" value="ranges" checked>แยกช่วงหน้า</label>
+        <label><input type="radio" name="mode" value="every">ตัดทุก N หน้า</label>
+        <label><input type="radio" name="mode" value="reorder">เรียงลำดับใหม่</label>
+      </div>
+
+      <div class="opt" id="optRanges">
+        <label for="rangesInput">ช่วงหน้า (คั่นด้วยcomma เช่น <code>1-3, 5, 7-9</code>)</label>
+        <input type="text" id="rangesInput" placeholder="1-3, 5">
+        <div class="chk" style="margin-top:10px;"><input type="checkbox" id="combine"><label for="combine">รวมทุกช่วงเป็นไฟล์เดียว</label></div>
+      </div>
+
+      <div class="opt" id="optEvery" hidden>
+        <label for="everyInput">จำนวนหน้าต่อไฟล์</label>
+        <input type="number" id="everyInput" min="1" value="1">
+      </div>
+
+      <div class="opt" id="optReorder" hidden>
+        <label for="reorderInput">ลำดับหน้าใหม่ (เช่น <code>3, 1, 2</code>)</label>
+        <input type="text" id="reorderInput" placeholder="3, 1, 2">
+      </div>
+
+      <button class="btn pri" id="run" disabled>แยกไฟล์</button>
+      <div id="result" hidden style="margin-top:16px;"></div>
+      <div class="note">● ประมวลผลในเครื่อง — ไม่มีการอัปโหลด</div>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

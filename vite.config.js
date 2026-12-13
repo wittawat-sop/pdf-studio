@@ -13,6 +13,7 @@ export default defineConfig({
         convert: 'convert.html',
         batch: 'batch.html',
         editor: 'editor.html',
+        sign: 'sign.html',
       },
     },
   },

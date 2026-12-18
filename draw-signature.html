@@ -8,11 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>.wrap{grid-template-columns:1.2fr .8fr;align-items:start;gap:24px;margin-top:28px;display:grid}@media (width<=900px){.wrap{grid-template-columns:1fr}}.canvas-panel{flex-direction:column;gap:16px;display:flex}.sig-canvas-wrap{border:2px dashed var(--line);background:var(--surface);border-radius:12px;max-width:100%;min-height:300px;padding:8px;position:relative}#sigCanvas{cursor:crosshair;touch-action:none;background:#fff;border-radius:8px;width:100%;height:auto;display:block;box-shadow:inset 0 1px 3px #0000001a}[data-theme=dark] #sigCanvas{background:#2a2340;box-shadow:inset 0 1px 3px #0000004d}.tools-row{color:var(--muted);flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;display:flex}.tools-row button{cursor:pointer;background:0 0;border:none;border-radius:4px;padding:6px;transition:all .15s}.tools-row button:hover:not(:disabled){background:var(--soft);color:var(--accent)}.tool-active{outline:2px solid var(--accent);outline-offset:-2px}.pen-btn svg,.eraser-btn svg{fill:none;stroke:currentColor;stroke-width:2px;width:24px;height:24px}#thicknessSlider,#colorPicker{cursor:pointer;accent-color:var(--accent);border-radius:8px}.info-badge{background:var(--soft);color:var(--muted);border-radius:6px;margin-left:auto;padding:4px 8px;font-size:11px}</style>
-  <script type="module" crossorigin src="./assets/drawSignature-BAkgz8Bm.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/common-GuUi9wo_.js">
+  <script type="module" crossorigin src="./assets/drawSignature-BAiPS-C6.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/common-C89WJoiE.js">
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-9C0vUP4u.js">
   <link rel="modulepreload" crossorigin href="./assets/files-BhCSX_9C.js">
-  <link rel="modulepreload" crossorigin href="./assets/theme-CrPw1X3P.js">
   <link rel="stylesheet" crossorigin href="./assets/common-B4qSYHvG.css">
 </head>
 <body>
@@ -88,7 +87,7 @@
         <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px;">
           <input type="checkbox" id="appendPageChk"> เพิ่มหน้าใหม่สำหรับลายเซ็น
         </label>
-        <small style="color:var(--muted);font-size:12px">ถ้าไม่勾选 = วางทับบนหน้าสุดท้าย</small>
+        <small style="color:var(--muted);font-size:12px">ถ้าไม่ติ๊กช่องนี้ = ลายเซ็นจะถูกวางทับบนหน้าสุดท้าย</small>
       </div>
 
       <button class="btn sec" id="downloadPreviewBtn" disabled>ดาวน์โหลดตัวอย่าง PDF</button>

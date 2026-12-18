@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Studio — วาดลายเซ็น</title>
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>.wrap{grid-template-columns:1.2fr .8fr;align-items:start;gap:24px;margin-top:28px;display:grid}@media (width<=900px){.wrap{grid-template-columns:1fr}}.canvas-panel{flex-direction:column;gap:16px;display:flex}.sig-canvas-wrap{border:2px dashed var(--line);background:var(--surface);border-radius:12px;max-width:100%;min-height:300px;padding:8px;position:relative}#sigCanvas{cursor:crosshair;touch-action:none;background:#fff;border-radius:8px;width:100%;height:auto;display:block;box-shadow:inset 0 1px 3px #0000001a}[data-theme=dark] #sigCanvas{background:#2a2340;box-shadow:inset 0 1px 3px #0000004d}.tools-row{color:var(--muted);flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;display:flex}.tools-row button{cursor:pointer;background:0 0;border:none;border-radius:4px;padding:6px;transition:all .15s}.tools-row button:hover:not(:disabled){background:var(--soft);color:var(--accent)}.tool-active{outline:2px solid var(--accent);outline-offset:-2px}.pen-btn svg,.eraser-btn svg{fill:none;stroke:currentColor;stroke-width:2px;width:24px;height:24px}#thicknessSlider,#colorPicker{cursor:pointer;accent-color:var(--accent);border-radius:8px}.info-badge{background:var(--soft);color:var(--muted);border-radius:6px;margin-left:auto;padding:4px 8px;font-size:11px}</style>
+  <script type="module" crossorigin src="./assets/drawSignature-BAkgz8Bm.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/common-GuUi9wo_.js">
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-9C0vUP4u.js">
+  <link rel="modulepreload" crossorigin href="./assets/files-BhCSX_9C.js">
+  <link rel="modulepreload" crossorigin href="./assets/theme-CrPw1X3P.js">
+  <link rel="stylesheet" crossorigin href="./assets/common-B4qSYHvG.css">
+</head>
+<body>
+<header class="tall">
+  <a class="logo" href="./index.html"><span class="logo-mark">P</span>PDF Studio</a>
+  <nav><a class="on" href="./draw-signature.html">เครื่องมือ / วาดลายเซ็น</a></nav>
+  <button class="theme-toggle auto" type="button">☾ Dark</button>
+</header>
+
+<main>
+  <h1>วาดลายเซ็น</h1>
+  <p class="desc">วาดลายเซ็นบน canvas แล้ว embed ลงใน PDF — รันในเบราว์เซอร์ทั้งหมด ไม่มีการอัปโหลดไฟล์</p>
+
+  <div class="wrap">
+    <!-- Left: Canvas -->
+    <div class="panel canvas-panel">
+      <h3 id="sigHead">✎ Canvas วาดลายเซ็น · ยังไม่มีเอกสาร</h3>
+      
+      <div class="sig-canvas-wrap" id="canvasWrap">
+        <canvas id="sigCanvas"></canvas>
+      </div>
+
+      <!-- Tools row -->
+      <div class="tools-row">
+        <button type="button" id="penBtn" title="วาดด้วยปากกา (Space + Drag)">
+          <svg viewBox="0 0 24 24"><path d="M3 7l10-5v18l-10-5V7z"></path></svg>
+        </button>
+        
+        <input type="range" id="thicknessSlider" min="1" max="6" value="3">
+        
+        <select id="colorPicker" title="สีปากกา">
+          <option value="#000000">ดำ</option>
+          <option value="#FF5C8D">ชมพูอ่อน</option>
+          <option value="#6C3FD4">ม่วงหลัก</option>
+        </select>
+
+        <button type="button" id="eraserBtn" title="ลบจุด (Backspace)">⌫</button>
+        <button type="button" id="undoBtn" title="ย้อนกลับ (Z)">↺</button>
+        
+        <div class="info-badge" id="statusBadge">พร้อมใช้งาน</div>
+      </div>
+
+      <!-- Actions -->
+      <button class="btn pri" id="applyBtn" disabled>🎯 ใช้ลายเซ็นนี้กับ PDF</button>
+      
+      <p style="font-size:12px;color:var(--muted);margin-top:8px">
+        💡 Tips: Space + Drag for mouseless drawing, Backspace to undo last stroke, Z = redo
+      </p>
+    </div>
+
+    <!-- Right: File input & settings -->
+    <div class="panel">
+      <h3 id="fileHead">ไฟล์ PDF · ยังไม่มีไฟล์</h3>
+      
+      <div class="drop" id="pdfDrop">
+        <div class="big">ลากไฟล์ PDF มาวางที่นี่</div>
+        <div class="hint">หรือคลิกเพื่อเลือกไฟล์ (PDF)</div>
+        <input type="file" id="pdfInput" accept="application/pdf" hidden>
+      </div>
+
+      <!-- Preview area after applying -->
+      <div id="previewArea"></div>
+
+      <!-- Settings -->
+      <h3 style="margin-top:24px">ตั้งค่าการวางลายเซ็น</h3>
+      
+      <div class="opt">
+        <label for="outName">ชื่อไฟล์ผลลัพธ์</label>
+        <input type="text" id="outName" value="signed-draw.pdf">
+      </div>
+
+      <div class="opt">
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px;">
+          <input type="checkbox" id="appendPageChk"> เพิ่มหน้าใหม่สำหรับลายเซ็น
+        </label>
+        <small style="color:var(--muted);font-size:12px">ถ้าไม่勾选 = วางทับบนหน้าสุดท้าย</small>
+      </div>
+
+      <button class="btn sec" id="downloadPreviewBtn" disabled>ดาวน์โหลดตัวอย่าง PDF</button>
+
+      <div class="note">● ประมวลผลในเครื่อง — ไฟล์ never leave your machine</div>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

@@ -14,9 +14,11 @@ export default defineConfig({
         batch: 'batch.html',
         editor: 'editor.html',
         sign: 'sign.html',
-        compress: 'compress.html',  // ← NEW: add compress page
-        drawSignature: 'draw-signature.html',  // ← NEW: add draw signature page
+        compress: 'compress.html',
+        drawSignature: 'draw-signature.html',
       },
     },
+    // Add i18n module explicitly to ensure it's bundled
+    commonjsOptions: { ignoreDynamicImports: false }
   },
 });

@@ -14,6 +14,8 @@ export default defineConfig({
         batch: 'batch.html',
         editor: 'editor.html',
         sign: 'sign.html',
+        compress: 'compress.html',  // ← NEW: add compress page
+        drawSignature: 'draw-signature.html',  // ← NEW: add draw signature page
       },
     },
   },

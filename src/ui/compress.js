@@ -3,6 +3,7 @@ import { compressPdf } from '../lib/compress.js';
 import { readFileAsBytes, download, formatBytes } from '../lib/files.js';
 import { initTheme } from './theme.js';
 import { toast, bindDrop } from './common.js';
+import './i18n.js';
 
 initTheme();
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PDF Studio — ใส่เครื่องหมาย</title>
+<title data-i18n="title_editor">PDF Studio — ใส่เครื่องหมาย</title>
 <script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -28,30 +28,31 @@
 <body>
 <header>
   <a class="logo" href="./index.html"><span class="logo-mark">P</span>PDF Studio</a>
-  <span class="crumbs">เครื่องมือ / <b>ใส่เครื่องหมาย</b></span>
+  <span class="crumbs"><span data-i18n="nav_tools">เครื่องมือ</span> / <b data-i18n="crumb_editor">ใส่เครื่องหมาย</b></span>
   <button class="theme-toggle auto" type="button">☾ Dark</button>
+  <button class="lang-toggle" type="button">English</button>
 </header>
 
 <main>
-  <h1>ไฮไลต์ และวาดบน PDF</h1>
-  <p class="desc">ไฮไลต์ด้วย rectangle หรือวาดด้วยปากกา — annotations ถูกฝังกลับเข้า PDF ตอนดาวน์โหลด</p>
+  <h1 data-i18n="h1_editor">ไฮไลต์ และวาดบน PDF</h1>
+  <p class="desc" data-i18n="desc_editor">ไฮไลต์ด้วย rectangle หรือวาดด้วยปากกา — annotations ถูกฝังกลับเข้า PDF ตอนดาวน์โหลด</p>
 
   <div class="drop" id="drop">
-    <div class="big">ลากไฟล์ PDF มาวางที่นี่</div>
-    <div class="hint">หรือคลิกเพื่อเลือกไฟล์</div>
+    <div class="big" data-i18n="drop_drag_pdf">ลากไฟล์ PDF มาวางที่นี่</div>
+    <div class="hint" data-i18n="hint_click_any">หรือคลิกเพื่อเลือกไฟล์</div>
     <input type="file" id="fileInput" accept="application/pdf" hidden>
   </div>
 
   <div class="editor-bar" id="editorBar" hidden>
     <div class="grp">
-      <button class="tool on" data-tool="highlight" title="ไฮไลต์ (ลากสี่เหลี่ยม)">▧ ไฮไลต์</button>
-      <button class="tool" data-tool="pen" title="ปากกา (ลากเส้น)">✎ ปากกา</button>
-      <button class="tool" data-tool="none" title="เลื่อนดู">👁 ดู</button>
+      <button class="tool on" data-tool="highlight" data-i18n-title="title_highlight" title="ไฮไลต์ (ลากสี่เหลี่ยม)" data-i18n="tool_highlight">▧ ไฮไลต์</button>
+      <button class="tool" data-tool="pen" data-i18n-title="title_pen" title="ปากกา (ลากเส้น)" data-i18n="tool_pen">✎ ปากกา</button>
+      <button class="tool" data-tool="none" data-i18n-title="title_view" title="เลื่อนดู" data-i18n="tool_view">👁 ดู</button>
     </div>
     <div class="grp" id="colorGrp"></div>
     <div class="grp">
-      <button class="tool" id="undoBtn" title="เลิกทำ">↩</button>
-      <button class="tool" id="clearBtn" title="ล้างหน้าปัจจุบัน">🗑</button>
+      <button class="tool" id="undoBtn" data-i18n-title="title_undo" title="เลิกทำ">↩</button>
+      <button class="tool" id="clearBtn" data-i18n-title="title_clear_page" title="ล้างหน้าปัจจุบัน">🗑</button>
     </div>
     <div class="grp">
       <button class="tool" id="zoomOut">−</button>
@@ -59,21 +60,21 @@
       <button class="tool" id="zoomIn">＋</button>
     </div>
     <div class="grp" style="margin-left:auto;">
-      <button class="btn pri" id="exportBtn">ดาวน์โหลด PDF (พร้อมเครื่องหมาย)</button>
+      <button class="btn pri" id="exportBtn" data-i18n="btn_export_annotated">ดาวน์โหลด PDF (พร้อมเครื่องหมาย)</button>
     </div>
   </div>
 
   <div class="pages-wrap" id="pagesWrap" hidden>
-    <div class="empty-note" id="emptyNote">กำลังโหลด…</div>
+    <div class="empty-note" id="emptyNote" data-i18n="status_loading">กำลังโหลด…</div>
   </div>
 
   <div class="page-nav" id="pageNav" hidden>
-    <button class="tool" id="prevPage">◀ ก่อนหน้า</button>
+    <button class="tool" id="prevPage" data-i18n="btn_prev_page">◀ ก่อนหน้า</button>
     <span style="font:500 12px var(--mono);" id="pageLabel">1 / 1</span>
-    <button class="tool" id="nextPage">ถัดไป ▶</button>
+    <button class="tool" id="nextPage" data-i18n="btn_next_page">ถัดไป ▶</button>
   </div>
 
-  <div class="note">● annotations เก็บในหน่วย PDF จริง — ไม่เพี้ยนเมื่อย่อ/ขยาย · ไม่มีการอัปโหลด</div>
+  <div class="note" data-i18n="note_editor_footer">● annotations เก็บในหน่วย PDF จริง — ไม่เพี้ยนเมื่อย่อ/ขยาย · ไม่มีการอัปโหลด</div>
 </main>
 
 <script type="module" src="./src/ui/editor.js"></script>

@@ -1,5 +1,7 @@
 /** Shared browser helpers: toast, drop-zone binding, page-range parsing. */
 
+import { t } from './i18n.js';
+
 export function toast(message, kind = 'info', ms = 3200) {
   document.querySelectorAll('.toast').forEach((t) => t.remove());
   const el = document.createElement('div');
@@ -38,20 +40,20 @@ export function bindDrop(el, { onFiles } = {}) {
 
 /**
  * Parse "1-3, 5, 7-9" into [[1,3],[5,5],[7,9]] (1-based inclusive).
- * @throws {Error} Thai message
+ * @throws {Error} localized message
  */
 export function parseRanges(text, total = Infinity) {
   const parts = String(text).split(/[,;]\s*/).filter(Boolean);
-  if (!parts.length) throw new Error('ไม่ได้ระบุช่วงหน้า');
+  if (!parts.length) throw new Error(t('parse_no_ranges'));
   const ranges = [];
   for (const p of parts) {
     const m = p.match(/^(\d+)\s*(?:[-–—]\s*(\d+))?$/);
-    if (!m) throw new Error(`รูปแบบไม่ถูกต้อง: "${p}" — ใช้ เช่น 1-3, 5, 7-9`);
+    if (!m) throw new Error(t('parse_bad_range_fmt', { p }));
     let s = Number(m[1]);
     let e = m[2] ? Number(m[2]) : s;
     if (s > e) [s, e] = [e, s];
-    if (s < 1) throw new Error(`เลขหน้าต้องตั้งแต่ 1: "${p}"`);
-    if (e > total) throw new Error(`เกินจำนวนหน้า: "${p}" — ไฟล์มี ${total} หน้า`);
+    if (s < 1) throw new Error(t('parse_page_min', { p }));
+    if (e > total) throw new Error(t('parse_page_max', { p, total }));
     ranges.push([s, e]);
   }
   return ranges;
@@ -59,16 +61,16 @@ export function parseRanges(text, total = Infinity) {
 
 /**
  * Parse "3, 1, 2" into [3,1,2] (1-based).
- * @throws {Error} Thai message
+ * @throws {Error} localized message
  */
 export function parsePageList(text, total = Infinity) {
   const parts = String(text).split(/[,;]\s*/).filter(Boolean);
-  if (!parts.length) throw new Error('ไม่ได้ระบุลำดับหน้า');
+  if (!parts.length) throw new Error(t('parse_no_order'));
   const out = [];
   for (const p of parts) {
-    if (!/^\d+$/.test(p.trim())) throw new Error(`รูปแบบไม่ถูกต้อง: "${p}"`);
+    if (!/^\d+$/.test(p.trim())) throw new Error(t('parse_bad_token', { p }));
     const n = Number(p);
-    if (n < 1 || n > total) throw new Error(`เลขหน้าไม่ถูกต้อง: ${n} — ไฟล์มี ${total} หน้า`);
+    if (n < 1 || n > total) throw new Error(t('parse_order_invalid', { n, total }));
     out.push(n);
   }
   return out;

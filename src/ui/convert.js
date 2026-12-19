@@ -4,6 +4,7 @@ import { imagesToPdf } from '../lib/imagesToPdf.js';
 import { readFileAsBytes, download, formatBytes, detectImageType } from '../lib/files.js';
 import { initTheme } from './theme.js';
 import { toast, bindDrop, parseRanges } from './common.js';
+import './i18n.js';
 
 initTheme();
 

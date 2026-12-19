@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PDF Studio — บีบอัด</title>
+<title data-i18n="title_compress">PDF Studio — บีบอัด</title>
 <script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -16,34 +16,35 @@
 <body>
 <header>
   <a class="logo" href="./index.html"><span class="logo-mark">P</span>PDF Studio</a>
-  <span class="crumbs">เครื่องมือ / <b>บีบอัด</b></span>
+  <span class="crumbs"><span data-i18n="nav_tools">เครื่องมือ</span> / <b data-i18n="crumb_compress">บีบอัด</b></span>
   <button class="theme-toggle auto" type="button">☾ Dark</button>
+  <button class="lang-toggle" type="button">English</button>
 </header>
 
 <main>
-  <h1>บีบอัด PDF</h1>
-  <p class="desc">ลดขนาดไฟล์โดย compress objects เป็น stream — รันในเบราว์เซอร์ทั้งหมด ไม่มีการอัปโหลดไฟล์</p>
+  <h1 data-i18n="h1_compress">บีบอัด PDF</h1>
+  <p class="desc" data-i18n="desc_compress">ลดขนาดไฟล์โดย compress objects เป็น stream — รันในเบราว์เซอร์ทั้งหมด ไม่มีการอัปโหลดไฟล์</p>
 
   <div class="wrap">
     <div class="panel">
-      <h3 id="fileHead">ไฟล์ · ยังไม่มีไฟล์</h3>
+      <h3 id="fileHead" data-i18n="head_no_file">ไฟล์ · ยังไม่มีไฟล์</h3>
       <div class="drop" id="drop">
-        <div class="big">ลากไฟล์ PDF มาวางที่นี่</div>
-        <div class="hint">หรือคลิกเพื่อเลือกไฟล์ (PDF)</div>
+        <div class="big" data-i18n="drop_drag_pdf">ลากไฟล์ PDF มาวางที่นี่</div>
+        <div class="hint" data-i18n="hint_click_pdf">หรือคลิกเพื่อเลือกไฟล์ (PDF)</div>
         <input type="file" id="fileInput" accept="application/pdf" hidden>
       </div>
       <div id="rows"></div>
     </div>
 
     <div class="panel">
-      <h3>ตัวเลือก</h3>
+      <h3 data-i18n="label_options">ตัวเลือก</h3>
       <div class="opt">
-        <label for="outName">ชื่อไฟล์ผลลัพธ์</label>
+        <label for="outName" data-i18n="label_output_name">ชื่อไฟล์ผลลัพธ์</label>
         <input type="text" id="outName" value="compressed.pdf">
       </div>
-      <button class="btn pri" id="run" disabled>บีบอัด</button>
+      <button class="btn pri" id="run" disabled data-i18n="btn_compress">บีบอัด</button>
       <div class="result" id="result" hidden></div>
-      <div class="note">● ประมวลผลในเครื่อง — ไฟล์ never leave your machine</div>
+      <div class="note" data-i18n="note_local_never">● ประมวลผลในเครื่อง — ไฟล์ never leave your machine</div>
     </div>
   </div>
 </main>

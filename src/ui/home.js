@@ -1,5 +1,6 @@
 import { initTheme } from './theme.js';
 import { toast, bindDrop } from './common.js';
+import './i18n.js';
 
 initTheme();
 

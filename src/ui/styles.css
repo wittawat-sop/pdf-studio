@@ -56,6 +56,8 @@ nav a.on { color: var(--header-ink); }
 .badge.auto { margin-left: auto; }
 .theme-toggle { font: 500 12px var(--mono); border: 1px solid #4A463E; border-radius: 99px; padding: 6px 14px; color: #D8D2C4; background: transparent; cursor: pointer; }
 .theme-toggle.auto { margin-left: auto; }
+.lang-toggle { font: 500 12px var(--mono); border: 1px solid #6C5CE7; border-radius: 99px; padding: 6px 14px; color: #B9AFFF; background: rgba(108, 92, 231, 0.12); cursor: pointer; margin-left: 10px; }
+.lang-toggle:hover { background: rgba(108, 92, 231, 0.25); }
 
 /* ---------- layout ---------- */
 main { max-width: 1160px; margin: 0 auto; padding: 40px 32px 64px; }

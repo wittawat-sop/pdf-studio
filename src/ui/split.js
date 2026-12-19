@@ -2,6 +2,7 @@ import { extractRanges, splitEvery, reorderPages } from '../lib/split.js';
 import { readFileAsBytes, download, formatBytes } from '../lib/files.js';
 import { initTheme } from './theme.js';
 import { toast, bindDrop, parseRanges, parsePageList } from './common.js';
+import './i18n.js';
 
 initTheme();
 

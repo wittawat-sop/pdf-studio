@@ -3,38 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PDF Studio — ทำเป็นชุด</title>
+<title data-i18n="title_batch">PDF Studio — ทำเป็นชุด</title>
 <script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>.wrap{grid-template-columns:1.1fr .9fr;align-items:start;gap:24px;margin-top:28px;display:grid}@media (width<=900px){.wrap{grid-template-columns:1fr}}table{border-collapse:collapse;width:100%;font-size:13px}th{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;border-bottom:1px solid var(--line);padding:8px 10px}td{border-bottom:1px solid var(--line);padding:9px 10px}td .fname{text-overflow:ellipsis;white-space:nowrap;max-width:220px;display:block;overflow:hidden}td a,td button{color:var(--accent);font:500 12px var(--sans);cursor:pointer;background:0 0;border:none;padding:0;text-decoration:none}td .err{color:#b4453c;font-size:12px}html[data-theme=dark] td .err{color:#e8a29a}.progress-wrap{margin-top:16px}.progress-label{font:400 12px var(--mono);color:var(--muted);justify-content:space-between;display:flex}</style>
-  <script type="module" crossorigin src="./assets/batch-DpxcwTQ4.js"></script>
+  <script type="module" crossorigin src="./assets/batch-DeRh1rDy.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-9C0vUP4u.js">
-  <link rel="modulepreload" crossorigin href="./assets/common-C89WJoiE.js">
+  <link rel="modulepreload" crossorigin href="./assets/common-CpseMspz.js">
   <link rel="modulepreload" crossorigin href="./assets/files-BhCSX_9C.js">
-  <link rel="stylesheet" crossorigin href="./assets/common-B4qSYHvG.css">
+  <link rel="stylesheet" crossorigin href="./assets/common-DdQIzda-.css">
 </head>
 <body>
 <header>
   <a class="logo" href="./index.html"><span class="logo-mark">P</span>PDF Studio</a>
-  <span class="crumbs">เครื่องมือ / <b>ทำเป็นชุด</b></span>
+  <span class="crumbs"><span data-i18n="nav_tools">เครื่องมือ</span> / <b data-i18n="crumb_batch">ทำเป็นชุด</b></span>
   <button class="theme-toggle auto" type="button">☾ Dark</button>
+  <button class="lang-toggle" type="button">English</button>
 </header>
 
 <main>
-  <h1>ทำงานกับหลายไฟล์ทีเดียว</h1>
-  <p class="desc">เลือกงาน แล้วรันกับทุกไฟล์ในเครื่องคุณ — แต่ละไฟล์สำเร็จ/ล้มเหลวแยกกัน</p>
+  <h1 data-i18n="h1_batch">ทำงานกับหลายไฟล์ทีเดียว</h1>
+  <p class="desc" data-i18n="desc_batch">เลือกงาน แล้วรันกับทุกไฟล์ในเครื่องคุณ — แต่ละไฟล์สำเร็จ/ล้มเหลวแยกกัน</p>
 
   <div class="wrap">
     <div class="panel">
-      <h3 id="fileHead">ไฟล์ · ยังไม่มีไฟล์</h3>
+      <h3 id="fileHead" data-i18n="head_no_file">ไฟล์ · ยังไม่มีไฟล์</h3>
       <div class="drop" id="drop">
-        <div class="big">ลากไฟล์ PDF มาวางที่นี่</div>
-        <div class="hint">หรือคลิกเพื่อเลือกหลายไฟล์ (PDF)</div>
+        <div class="big" data-i18n="drop_drag_pdf">ลากไฟล์ PDF มาวางที่นี่</div>
+        <div class="hint" data-i18n="hint_multi_files">หรือคลิกเพื่อเลือกหลายไฟล์ (PDF)</div>
         <input type="file" id="fileInput" accept="application/pdf" multiple hidden>
       </div>
       <div id="rows"></div>
-      <button class="btn pri" id="run" disabled style="margin-top:8px;">เริ่มรัน</button>
+      <button class="btn pri" id="run" disabled style="margin-top:8px;" data-i18n="btn_batch_run">เริ่มรัน</button>
 
       <div class="progress-wrap" id="progressWrap" hidden>
         <div class="progress-label"><span id="progressText">0 / 0</span><span id="progressFile"></span></div>
@@ -43,46 +44,46 @@
     </div>
 
     <div class="panel">
-      <h3>งาน</h3>
+      <h3 data-i18n="h3_tasks">งาน</h3>
       <div class="opt">
-        <label for="opSelect">เลือกงาน</label>
+        <label for="opSelect" data-i18n="label_choose_task">เลือกงาน</label>
         <select id="opSelect">
-          <option value="watermark">ใส่ลายน้ำข้อความ</option>
-          <option value="rotate">หมุนหน้า</option>
-          <option value="encrypt">เข้ารหัสด้วยรหัสผ่าน</option>
+          <option value="watermark" data-i18n="op_watermark">ใส่ลายน้ำข้อความ</option>
+          <option value="rotate" data-i18n="op_rotate">หมุนหน้า</option>
+          <option value="encrypt" data-i18n="op_encrypt">เข้ารหัสด้วยรหัสผ่าน</option>
         </select>
       </div>
 
       <div id="cfgWatermark">
-        <div class="opt"><label for="wmText">ข้อความลายน้ำ</label><input type="text" id="wmText" value="CONFIDENTIAL"></div>
-        <div class="opt"><label for="wmSize">ขนาดฟอนต์ (pt)</label><input type="number" id="wmSize" min="8" max="200" value="48"></div>
-        <div class="opt"><label for="wmOpacity">ความโปร่งใส (0–1)</label><input type="number" id="wmOpacity" min="0.05" max="1" step="0.05" value="0.15"></div>
-        <div class="opt"><label for="wmAngle">มุมองศา</label><input type="number" id="wmAngle" min="-360" max="360" value="-30"></div>
-        <div class="opt"><label for="wmFont">ฟอนต์ไทย (TTF — ไม่บังคับ)</label><input type="file" id="wmFont" accept=".ttf,.otf" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;font:13px var(--sans);background:var(--surface);color:var(--ink);"></div>
-        <div class="note">ข้อความไทยต้องใช้ฟอนต์ TTF เท่านั้น</div>
+        <div class="opt"><label for="wmText" data-i18n="lbl_wm_text">ข้อความลายน้ำ</label><input type="text" id="wmText" value="CONFIDENTIAL"></div>
+        <div class="opt"><label for="wmSize" data-i18n="lbl_wm_size">ขนาดฟอนต์ (pt)</label><input type="number" id="wmSize" min="8" max="200" value="48"></div>
+        <div class="opt"><label for="wmOpacity" data-i18n="lbl_wm_opacity">ความโปร่งใส (0–1)</label><input type="number" id="wmOpacity" min="0.05" max="1" step="0.05" value="0.15"></div>
+        <div class="opt"><label for="wmAngle" data-i18n="lbl_wm_angle">มุมองศา</label><input type="number" id="wmAngle" min="-360" max="360" value="-30"></div>
+        <div class="opt"><label for="wmFont" data-i18n="lbl_wm_font">ฟอนต์ไทย (TTF — ไม่บังคับ)</label><input type="file" id="wmFont" accept=".ttf,.otf" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;font:13px var(--sans);background:var(--surface);color:var(--ink);"></div>
+        <div class="note" data-i18n="note_ttf_only">ข้อความไทยต้องใช้ฟอนต์ TTF เท่านั้น</div>
       </div>
 
       <div id="cfgRotate" hidden>
         <div class="opt">
-          <label for="rotAngle">มุมหมุน</label>
+          <label for="rotAngle" data-i18n="lbl_rotate_angle">มุมหมุน</label>
           <select id="rotAngle">
-            <option value="90">90° (ขวา)</option>
-            <option value="180">180°</option>
-            <option value="270">270° (ซ้าย)</option>
+            <option value="90" data-i18n="opt_90r">90° (ขวา)</option>
+            <option value="180" data-i18n="opt_180">180°</option>
+            <option value="270" data-i18n="opt_270l">270° (ซ้าย)</option>
           </select>
         </div>
       </div>
 
       <div id="cfgEncrypt" hidden>
-        <div class="opt"><label for="encPass">รหัสผ่านสำหรับเปิดไฟล์</label><input type="password" id="encPass"></div>
-        <div class="chk"><input type="checkbox" id="encConfirm" checked><label for="encConfirm">ยืนยันรหัสผ่านอีกครั้ง</label></div>
-        <div class="opt" id="encPass2Wrap"><label for="encPass2">ยืนยันรหัสผ่าน</label><input type="password" id="encPass2"></div>
-        <div class="note">AES-256 (V5/R6) — ต้องรันบน https หรือ localhost</div>
+        <div class="opt"><label for="encPass" data-i18n="lbl_enc_pass">รหัสผ่านสำหรับเปิดไฟล์</label><input type="password" id="encPass"></div>
+        <div class="chk"><input type="checkbox" id="encConfirm" checked><label for="encConfirm"><span data-i18n="chk_enc_confirm">ยืนยันรหัสผ่านอีกครั้ง</span></label></div>
+        <div class="opt" id="encPass2Wrap"><label for="encPass2" data-i18n="lbl_enc_pass2">ยืนยันรหัสผ่าน</label><input type="password" id="encPass2"></div>
+        <div class="note" data-i18n="note_aes256">AES-256 (V5/R6) — ต้องรันบน https หรือ localhost</div>
       </div>
 
-      <h3 style="margin-top:24px;">ผลลัพธ์</h3>
+      <h3 style="margin-top:24px;" data-i18n="h3_results">ผลลัพธ์</h3>
       <table id="resultTable" hidden>
-        <thead><tr><th>ไฟล์</th><th>สถานะ</th><th></th></tr></thead>
+        <thead><tr><th data-i18n="th_file">ไฟล์</th><th data-i18n="th_status">สถานะ</th><th></th></tr></thead>
         <tbody id="resultBody"></tbody>
       </table>
       <div class="note" id="resultNote" hidden></div>

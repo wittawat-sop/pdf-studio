@@ -3,53 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PDF Studio — แปลงไฟล์</title>
+<title data-i18n="title_convert">PDF Studio — แปลงไฟล์</title>
 <script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>.tabs{border-bottom:1px solid var(--line);gap:0;margin-top:28px;display:flex}.tabs button{font:600 14px var(--sans);color:var(--muted);cursor:pointer;background:0 0;border:none;border-bottom:2px solid #0000;padding:12px 20px}.tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}.panel{margin-top:24px}.seg{border:1px solid var(--line);border-radius:8px;display:inline-flex;overflow:hidden}.seg button{background:var(--surface);color:var(--ink);font:500 13px var(--sans);cursor:pointer;border:none;padding:9px 18px}.seg button.on{background:var(--accent);color:#fff}.radio-row{gap:18px;display:flex}.radio-row label{cursor:pointer;align-items:center;gap:6px;font-size:13px;display:flex}.radio-row input{accent-color:var(--accent)}.preview{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;max-height:420px;margin-top:16px;display:grid;overflow-y:auto}.preview figure{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px}.preview img{background:#fff;border-radius:4px;width:100%}.preview figcaption{font:400 11px var(--mono);color:var(--muted);word-break:break-all;margin-top:6px}#imgList .frow .thumb{object-fit:cover;border:1px solid var(--line);border-radius:4px;flex:none;width:36px;height:36px}</style>
-  <script type="module" crossorigin src="./assets/convert-CCFm-w5n.js"></script>
+  <script type="module" crossorigin src="./assets/convert-BENs8Xdt.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-9C0vUP4u.js">
-  <link rel="modulepreload" crossorigin href="./assets/common-C89WJoiE.js">
+  <link rel="modulepreload" crossorigin href="./assets/common-CpseMspz.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DUTjbZNf.js">
   <link rel="modulepreload" crossorigin href="./assets/files-BhCSX_9C.js">
-  <link rel="stylesheet" crossorigin href="./assets/common-B4qSYHvG.css">
+  <link rel="stylesheet" crossorigin href="./assets/common-DdQIzda-.css">
 </head>
 <body>
 <header>
   <a class="logo" href="./index.html"><span class="logo-mark">P</span>PDF Studio</a>
-  <span class="crumbs">เครื่องมือ / <b>แปลงไฟล์</b></span>
+  <span class="crumbs"><span data-i18n="nav_tools">เครื่องมือ</span> / <b data-i18n="crumb_convert">แปลงไฟล์</b></span>
   <button class="theme-toggle auto" type="button">☾ Dark</button>
+  <button class="lang-toggle" type="button">English</button>
 </header>
 
 <main>
-  <h1>แปลงไฟล์</h1>
-  <p class="desc">PDF → รูป (png/jpg) หรือ รูป → PDF — แปลงในเบราว์เซอร์ทันที</p>
+  <h1 data-i18n="h1_convert">แปลงไฟล์</h1>
+  <p class="desc" data-i18n="desc_convert">PDF → รูป (png/jpg) หรือ รูป → PDF — แปลงในเบราว์เซอร์ทันที</p>
 
   <div class="tabs">
-    <button class="on" data-tab="pdf2img">PDF → รูป</button>
-    <button data-tab="img2pdf">รูป → PDF</button>
+    <button class="on" data-tab="pdf2img" data-i18n="tab_pdf2img">PDF → รูป</button>
+    <button data-tab="img2pdf" data-i18n="tab_img2pdf">รูป → PDF</button>
   </div>
 
   <!-- PDF → image -->
   <section class="panel" id="tab-pdf2img">
-    <h3>ไฟล์ PDF</h3>
+    <h3 data-i18n="label_files_pdf">ไฟล์ PDF</h3>
     <div class="drop" id="pdfDrop">
-      <div class="big">ลากไฟล์ PDF มาวางที่นี่</div>
-      <div class="hint">หรือคลิกเพื่อเลือกไฟล์</div>
+      <div class="big" data-i18n="drop_drag_pdf">ลากไฟล์ PDF มาวางที่นี่</div>
+      <div class="hint" data-i18n="hint_click_any">หรือคลิกเพื่อเลือกไฟล์</div>
       <input type="file" id="pdfInput" accept="application/pdf" hidden>
     </div>
     <div id="pdfInfo" class="note"></div>
 
     <div class="opt" style="margin-top:16px;">
-      <label>รูปแบบรูป</label>
+      <label data-i18n="label_image_format">รูปแบบรูป</label>
       <div class="radio-row">
         <label><input type="radio" name="fmt" value="png" checked> PNG</label>
         <label><input type="radio" name="fmt" value="jpg"> JPG</label>
       </div>
     </div>
     <div class="opt">
-      <label>ความละเอียด</label>
+      <label data-i18n="label_dpi">ความละเอียด</label>
       <div class="seg" id="dpiSeg">
         <button data-dpi="150">150 dpi</button>
         <button class="on" data-dpi="300">300 dpi</button>
@@ -57,41 +58,41 @@
       </div>
     </div>
     <div class="opt">
-      <label for="pageRange">ช่วงหน้า (ว่าง = ทั้งหมด)</label>
+      <label for="pageRange" data-i18n="lbl_page_range_all">ช่วงหน้า (ว่าง = ทั้งหมด)</label>
       <input type="text" id="pageRange" placeholder="เช่น 1-3, 5">
     </div>
     <div class="opt">
-      <label for="pattern">ชื่อไฟล์ (ใช้ <code>{n}</code> = เลขหน้า, <code>{ext}</code> = นามสกุล)</label>
+      <label for="pattern" data-i18n-html="lbl_pattern_html">ชื่อไฟล์ (ใช้ <code>{n}</code> = เลขหน้า, <code>{ext}</code> = นามสกุล)</label>
       <input type="text" id="pattern" value="page-{n}.{ext}">
     </div>
-    <button class="btn pri" id="runPdf2img" disabled>แปลงเป็นรูป</button>
+    <button class="btn pri" id="runPdf2img" disabled data-i18n="btn_convert_img">แปลงเป็นรูป</button>
 
     <div id="previewWrap" hidden>
-      <h3 style="margin-top:20px;">ตัวอย่าง</h3>
+      <h3 style="margin-top:20px;" data-i18n="h3_preview">ตัวอย่าง</h3>
       <div class="preview" id="preview"></div>
       <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
-        <button class="btn pri" id="dlZip">ดาวน์โหลดทั้งหมด (.zip)</button>
-        <button class="btn sec" id="dlEach">ดาวน์โหลดทีละไฟล์</button>
+        <button class="btn pri" id="dlZip" data-i18n="btn_dl_zip">ดาวน์โหลดทั้งหมด (.zip)</button>
+        <button class="btn sec" id="dlEach" data-i18n="btn_dl_each">ดาวน์โหลดทีละไฟล์</button>
       </div>
     </div>
-    <div class="note">● ประมวลผลในเครื่อง — ไม่มีการอัปโหลด</div>
+    <div class="note" data-i18n="note_local">● ประมวลผลในเครื่อง — ไม่มีการอัปโหลด</div>
   </section>
 
   <!-- image → PDF -->
   <section class="panel" id="tab-img2pdf" hidden>
-    <h3>ไฟล์รูป</h3>
+    <h3 data-i18n="label_img_files">ไฟล์รูป</h3>
     <div class="drop" id="imgDrop">
-      <div class="big">ลากไฟล์รูปมาวางที่นี่</div>
-      <div class="hint">PNG, JPG — 1 รูป = 1 หน้า</div>
+      <div class="big" data-i18n="drop_drag_img">ลากไฟล์รูปมาวางที่นี่</div>
+      <div class="hint" data-i18n="hint_png_jpg">PNG, JPG — 1 รูป = 1 หน้า</div>
       <input type="file" id="imgInput" accept="image/png,image/jpeg" multiple hidden>
     </div>
     <div id="imgList"></div>
     <div class="opt">
-      <label for="pdfOutName">ชื่อไฟล์ PDF ผลลัพธ์</label>
+      <label for="pdfOutName" data-i18n="lbl_pdf_out_name">ชื่อไฟล์ PDF ผลลัพธ์</label>
       <input type="text" id="pdfOutName" value="images.pdf">
     </div>
-    <button class="btn pri" id="runImg2pdf" disabled>สร้าง PDF</button>
-    <div class="note">● ประมวลผลในเครื่อง — ไม่มีการอัปโหลด</div>
+    <button class="btn pri" id="runImg2pdf" disabled data-i18n="btn_create_pdf">สร้าง PDF</button>
+    <div class="note" data-i18n="note_local">● ประมวลผลในเครื่อง — ไม่มีการอัปโหลด</div>
   </section>
 </main>
 

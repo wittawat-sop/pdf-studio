@@ -3,7 +3,7 @@ import { canvasToPngBytes, stampSignature, verifyStampApplied } from '../lib/dra
 import { readFileAsBytes, download, formatBytes } from '../lib/files.js';
 import { initTheme } from './theme.js';
 import { toast, bindDrop } from './common.js';
-import './i18n.js';
+import { t } from './i18n.js';
 
 initTheme();
 
@@ -52,7 +52,7 @@ let ctx;
 function initCtx(keepExisting = false) {
   ctx = canvas.getContext('2d', { willReadFrequently: true });
   
-  if (!ctx) throw new Error('Canvas 2D context ไม่พร้อมใช้งาน');
+  if (!ctx) throw new Error(t('err_canvas_ctx'));
   
   // Only fill white background on FIRST use (pen mode, no PDF yet)
   if (!keepExisting && !state.pdfBytes) {
@@ -74,7 +74,7 @@ function setToolMode(mode) {
   penBtn.classList.toggle('tool-active', mode === 'pen');
   eraserBtn.classList.toggle('tool-active', mode === 'eraser');
   
-  statusBadge.textContent = mode === 'pen' ? '✎ Pen selected' : '⌫ Eraser selected';
+  statusBadge.textContent = mode === 'pen' ? t('badge_pen_sel') : t('badge_eraser_sel');
 }
 
 // ---- drawing handlers ----
@@ -150,20 +150,20 @@ function checkInkPresence() {
   
   for (let i = 3; i < imgData.data.length; i += 4) {
     if (imgData.data[i] > 25) { // Alpha threshold
-      statusBadge.textContent = '✓ มีลายเซ็นแล้ว';
+      statusBadge.textContent = t('badge_has_sig');
       applyBtn.disabled = false;
       return;
     }
   }
   
-  statusBadge.textContent = '✗ ยังไม่มีลายเซ็น';
+  statusBadge.textContent = t('badge_no_sig');
   applyBtn.disabled = true;
 }
 
 // ---- undo ----
 function doUndo() {
   if (state.history.length === 0) {
-    toast('ยังไม่มีอะไรให้ย้อนกลับ', 'warn');
+    toast(t('toast_nothing_undo_draw'), 'warn');
     return;
   }
   
@@ -176,9 +176,9 @@ function doUndo() {
 function doClear() {
   initCtx();
   state.history.length = 0;
-  statusBadge.textContent = 'Canvas ล้างแล้ว';
+  statusBadge.textContent = t('badge_cleared');
   applyBtn.disabled = true;
-  toast('ล้าง canvas แล้ว', 'info');
+  toast(t('toast_canvas_cleared'), 'info');
 }
 
 // ---- bind events ----
@@ -212,6 +212,12 @@ pdfInput.addEventListener('change', async (e) => {
   await handlePdfFile(e.target.files?.[0]);
 });
 
+function updateFileHead() {
+  fileHead.textContent = state.pdfName
+    ? t('file_head_pdf_name', { name: state.pdfName })
+    : t('head_pdf_no_file');
+}
+
 async function handlePdfFile(f) {
   if (!f) return;
   
@@ -219,24 +225,25 @@ async function handlePdfFile(f) {
     state.pdfBytes = await readFileAsBytes(f);
     state.pdfName = f.name;
     
-    fileHead.textContent = `ไฟล์ PDF · ${f.name}`;
+    updateFileHead();
     outName.value = f.name.replace(/\.pdf$/i, '') + '-signed-draw.pdf';
     
     // IMPORTANT: Don't clear canvas when loading PDF — preserve any existing drawing!
     applyBtn.disabled = true; // wait until signature drawn
     
-    toast(`โหลด ${f.name} (${formatBytes(f.size)}) แล้ว`, 'info');
+    toast(t('toast_loaded_with_size', { name: f.name, size: formatBytes(f.size) }), 'info');
   } catch (err) {
     console.error('PDF load error:', err);
-    toast('ไม่สามารถโหลดไฟล์ได้: ' + err.message, 'err');
-    fileHead.textContent = 'ไฟล์ PDF · ยังไม่มีไฟล์';
+    state.pdfName = '';
+    toast(t('err_file_load_fail', { e: err.message }), 'err');
+    updateFileHead();
   }
 }
 
 // ---- apply signature to PDF ----
 applyBtn.addEventListener('click', async () => {
   if (!state.pdfBytes) {
-    toast('ยังไม่ได้เลือกไฟล์ PDF', 'err');
+    toast(t('toast_no_pdf_selected'), 'err');
     return;
   }
   
@@ -253,25 +260,25 @@ applyBtn.addEventListener('click', async () => {
     // Update preview area with result info
     previewArea.innerHTML = `
       <div class="result" style="margin-top:16px">
-        <div class="rname">✓ ลายเซ็น embed เรียบร้อย</div>
-        <div class="rmeta">ขนาดไฟล์เดิม: ${formatBytes(state.pdfBytes.length)} → ใหม่: ${formatBytes(signedPdf.length)}</div>
+        <div class="rname">${t('rname_embedded')}</div>
+        <div class="rmeta">${t('rmeta_sizes', { a: formatBytes(state.pdfBytes.length), b: formatBytes(signedPdf.length) })}</div>
       </div>
     `;
     
     downloadPreviewBtn.disabled = false;
     previewArea.style.display = 'block';
     
-    toast('Embed ลายเซ็นสำเร็จ!', 'ok');
+    toast(t('toast_embed_ok'), 'ok');
     
   } catch (err) {
-    toast('Embed ลายเซ็นไม่สำเร็จ: ' + err.message, 'err');
+    toast(t('toast_embed_fail', { e: err.message }), 'err');
   }
 });
 
 // ---- download button ----
 downloadPreviewBtn.addEventListener('click', () => {
   if (!previewArea.querySelector('.result')) {
-    toast('ยังไม่ได้สร้าง PDF ตัวอย่าง', 'warn');
+    toast(t('toast_no_sample_pdf'), 'warn');
     return;
   }
   
@@ -281,13 +288,21 @@ downloadPreviewBtn.addEventListener('click', () => {
   canvasToPngBytes(canvas).then(sigImg => {
     stampSignature(state.pdfBytes, sigImg, { appendPage: appendPageChk.checked })
       .then(signedPdf => download(signedPdf, filename))
-      .catch(() => toast('ดาวน์โหลดไม่สำเร็จ', 'err'));
+      .catch(() => toast(t('toast_download_fail'), 'err'));
   });
+});
+
+// ---- re-render dynamic text when language changes ----
+document.addEventListener('langchange', () => {
+  setToolMode(state.toolMode);
+  updateFileHead();
+  if (ctx && state.history.length >= 0) checkInkPresence();
 });
 
 // ---- init ----
 resizeCanvas();
 setToolMode('pen');
+updateFileHead();
 
 // Debounce utility
 function debounce(fn, delay) {

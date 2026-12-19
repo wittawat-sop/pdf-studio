@@ -297,6 +297,11 @@ export const locales = {
     toast_no_sample_pdf: 'ยังไม่ได้สร้าง PDF ตัวอย่าง',
     err_canvas_ctx: 'Canvas 2D context ไม่พร้อมใช้งาน',
     toast_no_pdf_selected: 'ยังไม่ได้เลือกไฟล์ PDF',
+    badge_pen_sel: '✎ เลือกปากกาแล้ว',
+    badge_eraser_sel: '⌫ เลือกยางลบแล้ว',
+    file_head_pdf_name: 'ไฟล์ PDF · {name}',
+    err_file_load_fail: 'โหลดไฟล์ไม่สำเร็จ: {e}',
+    toast_download_fail: 'ดาวน์โหลดไม่สำเร็จ',
 
     // ── parse errors (common.js) ──────────────────────────────────────
     parse_no_ranges: 'ไม่ได้ระบุช่วงหน้า',
@@ -595,6 +600,11 @@ export const locales = {
     toast_no_sample_pdf: 'No sample PDF generated yet',
     err_canvas_ctx: 'Canvas 2D context unavailable',
     toast_no_pdf_selected: 'No PDF file selected',
+    badge_pen_sel: '✎ Pen selected',
+    badge_eraser_sel: '⌫ Eraser selected',
+    file_head_pdf_name: 'PDF file · {name}',
+    err_file_load_fail: 'Failed to load file: {e}',
+    toast_download_fail: 'Download failed',
 
     // ── parse errors (common.js) ──────────────────────────────────────
     parse_no_ranges: 'No page ranges specified',
